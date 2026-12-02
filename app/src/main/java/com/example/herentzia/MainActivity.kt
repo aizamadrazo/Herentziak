@@ -18,30 +18,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            HerentziaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            Ariekta1()
         }
     }
 }
+fun Ariekta1(){
+    open class Liburu(val izenbura: String, val egile: String, val argitaratua:Int){
+        open fun InfoCompleta()= println("$izenbura - $egile - $argitaratua")
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    HerentziaTheme {
-        Greeting("Android")
+    }
+    class LiburuDigital(izenbura: String, egile: String, argitaratua:Int): Liburu(){
+
     }
 }
