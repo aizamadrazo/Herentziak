@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.herentzia.ui.`interface`.LiburuInterfazea
+import com.example.herentzia.ui.`interface`.ProduktuaEragiketak
 import com.example.herentzia.ui.theme.HerentziaTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,7 +20,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Ariekta1()
+            Ariketa2()
         }
     }
 }
@@ -30,6 +31,7 @@ fun Ariekta1(){
     println(liburu1.esAntiguo())
 
     val liburuDigitala = LiburuDigital("Kotlin", "Ane", 2020, 15.5)
+    //esto es un afuncion scope
     liburuDigitala.apply {
         egile = "Mikel"
         infoResumen()
@@ -39,7 +41,7 @@ fun Ariekta1(){
     liburuDigitala.laburpena()
     liburuDigitala.erreserbatuLiburua()
 }
-//funcione sudasndo dstaos de una class
+//funcione sudasndo dstaos de una class luzapen-funtzio
 
 fun Liburu.esAntiguo(): Boolean{
 
@@ -70,3 +72,68 @@ fun Liburu.esAntiguo(): Boolean{
             println("Liburua erreserbatu da")
         }
     }
+
+open class Produktua(
+    var izena: String,
+    var prezioa: Double,
+    var kategoria: String
+) {
+
+    fun xehatuaOsoa(): String {
+        return "$izena - $prezioa € - $kategoria"
+    }
+}
+
+class ProduktuDigital(
+    izena: String,
+    prezioa: Double,
+    kategoria: String,
+    val tamanoArchivo: Double
+) : Produktua(izena, prezioa, kategoria), ProduktuaEragiketak {
+
+    override fun erakutsiLaburpena() {
+        println("$izena - $prezioa € - $tamanoArchivo MB")
+    }
+
+    override fun aplikatuDeskontua(ehunekoa: Double) {
+        prezioa = prezioa - (prezioa * ehunekoa / 100)
+        println("Prezio berria: $prezioa €")
+    }
+}
+fun Produktua.esCaro(): Boolean {
+    return prezioa > 100
+}
+
+@Composable
+fun Ariketa2() {
+
+    val producto1 = Produktua("Ordenador", 800.0, "Electronica")
+
+    println(producto1.xehatuaOsoa())
+
+    println("Es caro: ${producto1.esCaro()}")
+
+    val productoDigital = ProduktuDigital(
+        "Videojuego",
+        60.0,
+        "Entretenimiento",
+        15.5
+    ).apply {
+        izena = "Videojuego actualizado"
+        kategoria = "Juegos"
+    }
+
+    productoDigital.let {
+        println(it.xehatuaOsoa())
+        println("Es caro: ${it.esCaro()}")
+    }
+
+    productoDigital.run {
+        erakutsiLaburpena()
+        aplikatuDeskontua(20.0)
+    }
+
+    println(productoDigital.xehatuaOsoa())
+
+    Text("Ejercicio de productos terminado")
+}
